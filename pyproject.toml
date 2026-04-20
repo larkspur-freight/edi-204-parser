@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edi204-parser"
+version = "1.0.0"
+description = "Reads X12 204 motor carrier load tenders into plain Python objects"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Larkspur Freight Co. Systems"}]
+
+[tool.setuptools]
+packages = ["edi204"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
