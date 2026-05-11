@@ -25,3 +25,55 @@ class Tender:
     references: Dict[str, str] = field(default_factory=dict)
     weight_lb: float = 0.0
     stops: List[Stop] = field(default_factory=list)
+
+
+def split_segments(text):
+    """Return the element separator and the segments of one interchange."""
+    if not text.startswith("ISA") or len(text) < 106:
+        raise EdiError("ISA segment is missing or shorter than 106 characters")
+    separator = text[3]
+    terminator = text[105]
+    segments = [raw for raw in text.split(terminator) if raw]
+    return separator, segments
+
+
+def _el(elements, index):
+    return elements[index].strip() if index < len(elements) else ""
+
+
+def _int(value):
+    try:
+        return int(value or 0)
+    except ValueError:
+        raise EdiError("expected a number, got %r" % value) from None
+
+
+def parse(text):
+    """Parse one 204 interchange into a Tender."""
+    separator, segments = split_segments(text)
+    tender = None
+    stop = None
+    for segment in segments:
+        el = segment.split(separator)
+        tag = el[0]
+        if tag == "GS":
+            tender = Tender(sender=_el(el, 2), receiver=_el(el, 3), group_control=_el(el, 6))
+        elif tender is None:
+            continue
+        elif tag == "B2":
+            tender.load_id = _el(el, 4)
+        elif tag == "L11" and _el(el, 2):
+            tender.references[_el(el, 2)] = _el(el, 1)
+        elif tag == "AT8":
+            tender.weight_lb = float(_el(el, 3) or 0)
+        elif tag == "S5":
+            stop = Stop(sequence=_int(_el(el, 1)), reason=_el(el, 2))
+            tender.stops.append(stop)
+        elif tag == "N1" and stop is not None:
+            stop.name = _el(el, 2)
+        elif tag == "N4" and stop is not None:
+            stop.city = _el(el, 1)
+            stop.state = _el(el, 2)
+    if tender is None:
+        raise EdiError("no GS segment in the interchange")
+    return tender
