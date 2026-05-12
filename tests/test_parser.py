@@ -63,3 +63,8 @@ def test_missing_gs_raises():
 def test_short_isa_raises():
     with pytest.raises(EdiError):
         parse("ISA*00*too short~")
+
+
+def test_pounds_pass_through():
+    tender = parse(tender_text(weight="AT8*G*L*8450*14~"))
+    assert tender.weight_lb == 8450.0

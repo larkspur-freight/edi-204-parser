@@ -11,3 +11,31 @@ pip install git+https://github.com/larkspur-freight/edi-204-parser
 ```
 
 This installs the package `edi204-parser`, which you import as `edi204`.
+
+## Usage
+
+```python
+from edi204 import parse
+
+with open("tender.edi") as handle:
+    tender = parse(handle.read())
+
+print(tender.load_id)        # SHP-204417
+print(tender.weight_lb)      # 8450.0
+print(tender.references)     # {"BM": "BOL-5170", "PO": "PO-31877"}
+
+for stop in tender.stops:
+    print(stop.sequence, stop.reason, stop.name, stop.city, stop.state)
+```
+
+## What it reads
+
+| Segment | Result |
+|---|---|
+| GS | `sender`, `receiver`, `group_control` (empty strings when the segment is blank) |
+| B2 | `load_id` |
+| L11 | `references`, keyed by qualifier |
+| AT8 | `weight_lb` |
+| S5, N1, N4 | `stops`, each with reason, name, city and state |
+
+Anything else is skipped. A file with no GS segment, or an ISA segment shorter than 106 characters in total, raises `EdiError`. `EdiError` is the only exception `parse` is meant to raise on a file it cannot read.
