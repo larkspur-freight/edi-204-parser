@@ -39,3 +39,14 @@ for stop in tender.stops:
 | S5, N1, N4 | `stops`, each with reason, name, city and state |
 
 Anything else is skipped. A file with no GS segment, or an ISA segment shorter than 106 characters in total, raises `EdiError`. `EdiError` is the only exception `parse` is meant to raise on a file it cannot read.
+
+## Tests
+
+```
+pip install pytest
+pytest
+```
+
+## Contributing
+
+Open an issue first for anything that changes what `parse` returns. Fixes with a test are welcome from forks. Releases follow semantic versioning; the changes for each one are on the Releases page.
