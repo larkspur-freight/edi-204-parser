@@ -1,0 +1,36 @@
+name: Bug report
+description: The parser returned the wrong result, or raised an error, on a tender
+labels: [edi]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Please replace every name, address and reference number in the tender before you paste it. Do not report a security vulnerability here; use the private reporting link on the issue chooser.
+  - type: input
+    id: version
+    attributes:
+      label: edi204-parser version
+      description: For example 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: For example 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: segments
+    attributes:
+      label: The segments around the problem
+      description: Paste the ISA segment and the segments that go wrong. Keep the separators exactly as they are.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you expected and what you got
+    validations:
+      required: true
