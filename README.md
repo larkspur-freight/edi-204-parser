@@ -50,3 +50,7 @@ pytest
 ## Contributing
 
 Open an issue first for anything that changes what `parse` returns. Fixes with a test are welcome from forks. Releases follow semantic versioning; the changes for each one are on the Releases page.
+
+## Separators and line breaks
+
+`parse` reads the element separator and segment terminator from the ISA segment, so files that use `*` and `~` and files that use other characters both work. Line breaks after a terminator are ignored.
