@@ -33,8 +33,8 @@ def split_segments(text):
         raise EdiError("ISA segment is missing or shorter than 106 characters")
     separator = text[3]
     terminator = text[105]
-    segments = [raw for raw in text.split(terminator) if raw]
-    return separator, segments
+    segments = [raw.strip() for raw in text.split(terminator)]
+    return separator, [s for s in segments if s]
 
 
 def _el(elements, index):

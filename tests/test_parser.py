@@ -68,3 +68,9 @@ def test_short_isa_raises():
 def test_pounds_pass_through():
     tender = parse(tender_text(weight="AT8*G*L*8450*14~"))
     assert tender.weight_lb == 8450.0
+
+
+def test_line_breaks_after_terminator_are_ignored():
+    tender = parse(tender_text(glue="\n"))
+    assert tender.load_id == "SHP-204417"
+    assert len(tender.stops) == 2
