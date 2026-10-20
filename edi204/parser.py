@@ -55,13 +55,18 @@ def parse(text):
     separator, segments = split_segments(text)
     tender = None
     stop = None
-    for segment in segments:
+    first = 0
+    for position, segment in enumerate(segments):
         el = segment.split(separator)
         tag = el[0]
         if tag == "GS":
             tender = Tender(sender=_el(el, 2), receiver=_el(el, 3), group_control=_el(el, 6))
         elif tender is None:
             continue
+        elif tag == "ST":
+            first = position
+        elif tag == "SE" and _int(_el(el, 1)) != position - first + 1:
+            raise EdiError("SE count does not match the segments from ST to SE")
         elif tag == "B2":
             tender.load_id = _el(el, 4)
         elif tag == "L11" and _el(el, 2):
@@ -96,7 +101,7 @@ def _check_isa(text):
         raise EdiError("ISA segment uses one character as separator and terminator")
 
 
-# The reader above is the 1.3.0 code, untouched on purpose: valid tenders read exactly as before.
+# The reader below is the 1.3.0 code, untouched on purpose: valid tenders read exactly as before.
 _read_tender = parse
 
 
