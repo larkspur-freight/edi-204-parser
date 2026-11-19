@@ -60,6 +60,11 @@ def test_missing_gs_raises():
         parse(text)
 
 
+def test_blank_gs_segment_parses():
+    tender = parse(tender_text(gs="GS" + "*" * 8 + "~"))
+    assert tender.load_id == "SHP-204417"
+
+
 def test_short_isa_raises():
     with pytest.raises(EdiError):
         parse("ISA*00*too short~")
