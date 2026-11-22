@@ -70,6 +70,13 @@ def test_short_isa_raises():
         parse("ISA*00*too short~")
 
 
+def test_bare_gs_segment_gives_empty_group():
+    tender = parse(tender_text(gs="GS~"))
+    assert (tender.sender, tender.receiver, tender.group_control) == ("", "", "")
+    assert tender.references["BM"] == "BOL-5170"
+    assert len(tender.stops) == 2
+
+
 def test_pounds_pass_through():
     tender = parse(tender_text(weight="AT8*G*L*8450*14~"))
     assert tender.weight_lb == 8450.0
