@@ -2,6 +2,8 @@
 from dataclasses import dataclass, field
 from typing import Dict, List
 
+KG_TO_LB = 2.20462
+
 
 class EdiError(ValueError):
     """Raised when a tender cannot be read."""
@@ -65,7 +67,10 @@ def parse(text):
         elif tag == "L11" and _el(el, 2):
             tender.references[_el(el, 2)] = _el(el, 1)
         elif tag == "AT8":
-            tender.weight_lb = float(_el(el, 3) or 0)
+            weight = float(_el(el, 3) or 0)
+            if _el(el, 2) == "K":
+                weight *= KG_TO_LB
+            tender.weight_lb = round(weight, 1)
         elif tag == "S5":
             stop = Stop(sequence=_int(_el(el, 1)), reason=_el(el, 2))
             tender.stops.append(stop)
