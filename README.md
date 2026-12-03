@@ -54,3 +54,7 @@ Open an issue first for anything that changes what `parse` returns. Fixes with a
 ## Separators and line breaks
 
 `parse` reads the element separator and segment terminator from the ISA segment, so files that use `*` and `~` and files that use other characters both work. Line breaks after a terminator are ignored.
+
+## Weights
+
+AT8 weights sent in kilograms (unit K) are converted to pounds and rounded to one decimal. Weights in pounds (unit L) are returned as sent.

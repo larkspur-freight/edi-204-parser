@@ -82,6 +82,11 @@ def test_pounds_pass_through():
     assert tender.weight_lb == 8450.0
 
 
+def test_kilograms_convert_to_pounds():
+    tender = parse(tender_text(weight="AT8*G*K*3200*14~"))
+    assert tender.weight_lb == 7054.8
+
+
 def test_line_breaks_after_terminator_are_ignored():
     tender = parse(tender_text(glue="\n"))
     assert tender.load_id == "SHP-204417"
