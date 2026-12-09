@@ -17,6 +17,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Stamp the version from the tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          sed -i "s/^version = .*/version = \"${version}\"/" pyproject.toml
+          grep -q "^version = \"${version}\"" pyproject.toml
       - run: pip install build
       - run: python -m build
       - name: Upload the sdist and wheel to the release
