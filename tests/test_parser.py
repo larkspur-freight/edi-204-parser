@@ -91,3 +91,9 @@ def test_line_breaks_after_terminator_are_ignored():
     tender = parse(tender_text(glue="\n"))
     assert tender.load_id == "SHP-204417"
     assert len(tender.stops) == 2
+
+
+def test_pounds_with_a_decimal_are_kept():
+    tender = parse(tender_text(weight="AT8*G*L*8450.5*14~"))
+    assert tender.weight_lb == 8450.5
+
