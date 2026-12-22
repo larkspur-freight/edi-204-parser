@@ -103,3 +103,30 @@ def test_kilograms_with_a_decimal_are_converted_and_rounded():
     tender = parse(tender_text(weight="AT8*G*K*1450.5*14~"))
     # 1450.5 x 2.20462 = 3197.8013, which rounds to 3197.8
     assert tender.weight_lb == 3197.8
+
+
+@pytest.mark.parametrize("weight", ["84x0", "8,450"])
+def test_a_weight_that_is_not_a_number_raises_edierror(weight):
+    with pytest.raises(EdiError):
+        parse(tender_text(weight="AT8*G*L*%s*14~" % weight))
+
+
+@pytest.mark.parametrize("weight", ["nan", "inf", "-inf"])
+def test_a_weight_that_is_not_finite_raises_edierror(weight):
+    with pytest.raises(EdiError):
+        parse(tender_text(weight="AT8*G*L*%s*14~" % weight))
+
+
+def test_an_element_separator_that_is_a_letter_is_refused():
+    with pytest.raises(EdiError):
+        parse(tender_text().replace("*", "A"))
+
+
+def test_a_terminator_that_is_a_digit_is_refused():
+    with pytest.raises(EdiError):
+        parse(tender_text().replace("~", "7"))
+
+
+def test_a_terminator_that_equals_the_separator_is_refused():
+    with pytest.raises(EdiError):
+        parse(tender_text().replace("~", "*"))

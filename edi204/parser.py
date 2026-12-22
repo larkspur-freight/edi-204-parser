@@ -82,3 +82,37 @@ def parse(text):
     if tender is None:
         raise EdiError("no GS segment in the interchange")
     return tender
+
+
+def _check_isa(text):
+    """Refuse an ISA segment whose element separator or terminator cannot be one."""
+    if not text.startswith("ISA") or len(text) < 106:
+        return  # split_segments reports a missing or short ISA
+    separator, terminator = text[3], text[105]
+    for character in (separator, terminator):
+        if character.isalnum() or character.isspace():
+            raise EdiError("ISA segment declares %r as a separator" % character)
+    if separator == terminator:
+        raise EdiError("ISA segment uses one character as separator and terminator")
+
+
+# The reader above is the 1.3.0 code, untouched on purpose: valid tenders read exactly as before.
+_read_tender = parse
+
+
+def parse(text):
+    """Parse one 204 interchange into a Tender.
+
+    Anything wrong with the input raises EdiError, never another exception type.
+    """
+    _check_isa(text)
+    try:
+        tender = _read_tender(text)
+    except EdiError:
+        raise
+    except (ValueError, IndexError) as error:
+        raise EdiError("malformed tender: %s" % error) from error
+    # NaN is the only value that is not equal to itself
+    if tender.weight_lb != tender.weight_lb or abs(tender.weight_lb) == float("inf"):
+        raise EdiError("the AT8 weight is not a finite number")
+    return tender
