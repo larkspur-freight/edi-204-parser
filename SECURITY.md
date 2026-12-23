@@ -13,3 +13,7 @@ We acknowledge a report within 3 working days and say within 10 working days whe
 ## What counts
 
 The parser reads files from senders the caller may not control. These count as vulnerabilities: an exception other than `EdiError` on malformed input, memory or time that grows far beyond the size of the file, and any way to make `parse` return data that is not in the file. A wrong result on a valid file is an ordinary bug; open an issue for it.
+
+## Advisories
+
+Fixed vulnerabilities are listed here on the day their advisory is published. The advisory for 1.3.1 is due on Fri 25 Dec, two days after the release.

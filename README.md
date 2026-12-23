@@ -7,7 +7,7 @@ It has no dependencies and runs on Python 3.11 and 3.12.
 ## Install
 
 ```
-pip install git+https://github.com/larkspur-freight/edi-204-parser
+pip install git+https://github.com/larkspur-freight/edi-204-parser@v1.3.1
 ```
 
 This installs the package `edi204-parser`, which you import as `edi204`.
@@ -58,3 +58,7 @@ Open an issue first for anything that changes what `parse` returns. Fixes with a
 ## Weights
 
 AT8 weights sent in kilograms (unit K) are converted to pounds and rounded to one decimal. Weights in pounds (unit L) are returned as sent.
+
+## Which release to use
+
+1.3.1 replaces 1.3.0 for anyone who parses tenders from senders they do not control: malformed input now always raises `EdiError`, as this page says. The install line above is pinned to `@v1.3.1`.
