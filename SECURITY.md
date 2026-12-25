@@ -17,3 +17,5 @@ The parser reads files from senders the caller may not control. These count as v
 ## Advisories
 
 Fixed vulnerabilities are listed here on the day their advisory is published. The advisory for 1.3.1 is due on Fri 25 Dec, two days after the release.
+
+- **1.3.1** (advisory published Fri 25 Dec 2026). 1.0.0 to 1.3.0: an AT8 weight that is not a number raised `ValueError` instead of `EdiError`, a weight of `nan` or `inf` was accepted, and an ISA segment that declares a letter, a digit or a space as its separator or terminator (or one character for both) was not refused. A service that catches only `EdiError`, as the README describes, stops on one bad tender. Fixed in 1.3.1, released Wed 23 Dec 2026. Priya Raghunathan reported it privately on Fri 18 Dec and is credited in the advisory.
