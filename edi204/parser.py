@@ -27,6 +27,7 @@ class Tender:
     references: Dict[str, str] = field(default_factory=dict)
     weight_lb: float = 0.0
     stops: List[Stop] = field(default_factory=list)
+    bill_to: str = ""
 
 
 def split_segments(text):
@@ -74,8 +75,11 @@ def parse(text):
         elif tag == "S5":
             stop = Stop(sequence=_int(_el(el, 1)), reason=_el(el, 2))
             tender.stops.append(stop)
-        elif tag == "N1" and stop is not None:
-            stop.name = _el(el, 2)
+        elif tag == "N1":
+            if stop is not None:
+                stop.name = _el(el, 2)
+            elif _el(el, 1) == "BT":
+                tender.bill_to = _el(el, 2)
         elif tag == "N4" and stop is not None:
             stop.city = _el(el, 1)
             stop.state = _el(el, 2)

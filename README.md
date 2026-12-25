@@ -36,6 +36,7 @@ for stop in tender.stops:
 | B2 | `load_id` |
 | L11 | `references`, keyed by qualifier |
 | AT8 | `weight_lb` |
+| N1 (BT in header) | `bill_to` |
 | S5, N1, N4 | `stops`, each with reason, name, city and state |
 
 Anything else is skipped. A file with no GS segment, or an ISA segment shorter than 106 characters in total, raises `EdiError`. `EdiError` is the only exception `parse` is meant to raise on a file it cannot read.
