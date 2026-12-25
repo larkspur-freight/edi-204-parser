@@ -14,6 +14,9 @@ authors = [{name = "Larkspur Freight Co. Systems"}]
 [tool.setuptools]
 packages = ["edi204"]
 
+[tool.setuptools.package-data]
+edi204 = ["py.typed"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
