@@ -14,13 +14,17 @@ def isa(control="000000417"):
 GS = "GS*SM*GROCERYCO*LKSP*260420*0815*417*X*004010~"
 
 
-def tender_text(gs=GS, weight="AT8*G*L*8450*14~", glue=""):
-    segments = [
-        isa(), gs, "ST*204*0001~", "B2**LKSP**SHP-204417**PP~",
+def tender_text(gs=GS, weight="AT8*G*L*8450*14~", glue="", header=()):
+    body = [
+        "ST*204*0001~", "B2**LKSP**SHP-204417**PP~",
         "L11*BOL-5170*BM~", "L11*PO-31877*PO~", weight,
+        *header,
         "S5*1*LD~", "N1*SH*Example Foods Distribution~", "N4*Fresno*CA*93706~",
         "S5*2*UL~", "N1*CN*Example Market Receiving~", "N4*Reno*NV*89502~",
-        "SE*12*0001~", "GE*1*417~", "IEA*1*000000417~",
+    ]
+    segments = [
+        isa(), gs, *body,
+        f"SE*{len(body) + 1}*0001~", "GE*1*417~", "IEA*1*000000417~",
     ]
     return glue.join(segments)
 
@@ -130,3 +134,18 @@ def test_a_terminator_that_is_a_digit_is_refused():
 def test_a_terminator_that_equals_the_separator_is_refused():
     with pytest.raises(EdiError):
         parse(tender_text().replace("~", "*"))
+
+
+def test_bill_to_reads_header_bt_party():
+    tender = parse(tender_text(header=("N1*BT*Example Grocery Billing~",)))
+    assert tender.bill_to == "Example Grocery Billing"
+    assert [s.name for s in tender.stops] == [
+        "Example Foods Distribution",
+        "Example Market Receiving",
+    ]
+
+
+def test_bill_to_is_empty_without_bt_loop():
+    assert parse(tender_text()).bill_to == ""
+    tender = parse(tender_text(header=("N1*SH*Example Shipper~",)))
+    assert tender.bill_to == ""
