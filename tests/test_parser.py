@@ -1,3 +1,5 @@
+from importlib.resources import files
+
 import pytest
 
 from edi204 import EdiError, parse
@@ -130,3 +132,7 @@ def test_a_terminator_that_is_a_digit_is_refused():
 def test_a_terminator_that_equals_the_separator_is_refused():
     with pytest.raises(EdiError):
         parse(tender_text().replace("~", "*"))
+
+
+def test_package_ships_py_typed_marker():
+    assert files("edi204").joinpath("py.typed").is_file()
