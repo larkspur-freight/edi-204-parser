@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this parser in your own work, cite it as below.
+title: edi-204-parser
+type: software
+authors:
+  - family-names: Whitfield
+    given-names: Priya
+  - family-names: Oyelaran
+    given-names: Marcus
+repository-code: https://github.com/larkspur-freight/edi-204-parser
+license: MIT
+date-released: "2026-12-08"
