@@ -34,7 +34,7 @@ for stop in tender.stops:
 |---|---|
 | GS | `sender`, `receiver`, `group_control` (empty strings when the segment is blank) |
 | B2 | `load_id` |
-| L11 | `references`, keyed by qualifier |
+| L11, N9 | `references`, keyed by qualifier |
 | AT8 | `weight_lb` |
 | S5, N1, N4 | `stops`, each with reason, name, city and state |
 

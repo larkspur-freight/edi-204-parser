@@ -22,6 +22,12 @@ def test_two_stop_sample():
     assert stops(tender) == [(1, "LD", "Stockton", "CA"), (2, "UL", "Reno", "NV")]
 
 
+def test_two_stop_sample_with_n9_purchase_order():
+    text = (DATA / "two-stops.edi").read_text()
+    text = text.replace("L11*PO-33012*PO~", "N9*PO*PO-90210~")
+    assert parse(text).references == {"BM": "BOL-5233", "PO": "PO-90210"}
+
+
 def test_three_stop_sample_keeps_the_order_of_the_stops():
     tender = read("three-stops.edi")
     assert tender.load_id == "SHP-204513"

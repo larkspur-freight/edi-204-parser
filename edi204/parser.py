@@ -66,6 +66,8 @@ def parse(text):
             tender.load_id = _el(el, 4)
         elif tag == "L11" and _el(el, 2):
             tender.references[_el(el, 2)] = _el(el, 1)
+        elif tag == "N9" and _el(el, 1):
+            tender.references[_el(el, 1)] = _el(el, 2)
         elif tag == "AT8":
             weight = float(_el(el, 3) or 0)
             if _el(el, 2) == "K":
