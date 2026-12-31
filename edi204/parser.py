@@ -16,6 +16,7 @@ class Stop:
     name: str = ""
     city: str = ""
     state: str = ""
+    address: str = ""
 
 
 @dataclass
@@ -76,6 +77,8 @@ def parse(text):
             tender.stops.append(stop)
         elif tag == "N1" and stop is not None:
             stop.name = _el(el, 2)
+        elif tag == "N3" and stop is not None:
+            stop.address = _el(el, 1)
         elif tag == "N4" and stop is not None:
             stop.city = _el(el, 1)
             stop.state = _el(el, 2)
@@ -96,7 +99,7 @@ def _check_isa(text):
         raise EdiError("ISA segment uses one character as separator and terminator")
 
 
-# The reader above is the 1.3.0 code, untouched on purpose: valid tenders read exactly as before.
+# Keep the segment reader separate from the validation and error handling below.
 _read_tender = parse
 
 
