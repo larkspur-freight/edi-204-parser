@@ -54,6 +54,24 @@ def test_stops_carry_name_and_city():
     assert stops[0].name == "Delmar Produce Cooperative"
 
 
+@pytest.mark.parametrize("n3", ["N3*1200 Example Way~", "N3*1200 Example Way*Door 7~"])
+def test_stop_address_comes_from_the_first_n3_element(n3):
+    text = tender_text().replace(
+        "N1*CN*Truckee Meadows Receiving~",
+        "N1*CN*Receiving Dock~" + n3,
+    ).replace("SE*12*", "SE*13*")
+    pickup, delivery = parse(text).stops
+    assert pickup.address == ""
+    assert delivery.address == "1200 Example Way"
+    assert (delivery.name, delivery.city, delivery.state) == ("Receiving Dock", "Reno", "NV")
+
+
+def test_stop_address_does_not_carry_over_to_the_next_stop():
+    text = tender_text().replace("N4*Fresno", "N3*42 Sample Road~N4*Fresno")
+    text = text.replace("SE*12*", "SE*13*")
+    assert [stop.address for stop in parse(text).stops] == ["42 Sample Road", ""]
+
+
 def test_missing_gs_raises():
     text = tender_text().replace(GS, "")
     with pytest.raises(EdiError):
@@ -108,13 +126,13 @@ def test_kilograms_with_a_decimal_are_converted_and_rounded():
 @pytest.mark.parametrize("weight", ["84x0", "8,450"])
 def test_a_weight_that_is_not_a_number_raises_edierror(weight):
     with pytest.raises(EdiError):
-        parse(tender_text(weight="AT8*G*L*%s*14~" % weight))
+        parse(tender_text(weight=f"AT8*G*L*{weight}*14~"))
 
 
 @pytest.mark.parametrize("weight", ["nan", "inf", "-inf"])
 def test_a_weight_that_is_not_finite_raises_edierror(weight):
     with pytest.raises(EdiError):
-        parse(tender_text(weight="AT8*G*L*%s*14~" % weight))
+        parse(tender_text(weight=f"AT8*G*L*{weight}*14~"))
 
 
 def test_an_element_separator_that_is_a_letter_is_refused():

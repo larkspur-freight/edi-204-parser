@@ -25,7 +25,7 @@ print(tender.weight_lb)      # 8450.0
 print(tender.references)     # {"BM": "BOL-5170", "PO": "PO-31877"}
 
 for stop in tender.stops:
-    print(stop.sequence, stop.reason, stop.name, stop.city, stop.state)
+    print(stop.sequence, stop.reason, stop.name, stop.address, stop.city, stop.state)
 ```
 
 ## What it reads
@@ -36,7 +36,7 @@ for stop in tender.stops:
 | B2 | `load_id` |
 | L11 | `references`, keyed by qualifier |
 | AT8 | `weight_lb` |
-| S5, N1, N4 | `stops`, each with reason, name, city and state |
+| S5, N1, N3, N4 | `stops`, each with reason, name, address (first N3 element, empty if absent), city and state |
 
 Anything else is skipped. A file with no GS segment, or an ISA segment shorter than 106 characters in total, raises `EdiError`. `EdiError` is the only exception `parse` is meant to raise on a file it cannot read.
 
