@@ -126,13 +126,13 @@ def test_kilograms_with_a_decimal_are_converted_and_rounded():
 @pytest.mark.parametrize("weight", ["84x0", "8,450"])
 def test_a_weight_that_is_not_a_number_raises_edierror(weight):
     with pytest.raises(EdiError):
-        parse(tender_text(weight="AT8*G*L*%s*14~" % weight))
+        parse(tender_text(weight=f"AT8*G*L*{weight}*14~"))
 
 
 @pytest.mark.parametrize("weight", ["nan", "inf", "-inf"])
 def test_a_weight_that_is_not_finite_raises_edierror(weight):
     with pytest.raises(EdiError):
-        parse(tender_text(weight="AT8*G*L*%s*14~" % weight))
+        parse(tender_text(weight=f"AT8*G*L*{weight}*14~"))
 
 
 def test_an_element_separator_that_is_a_letter_is_refused():

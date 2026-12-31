@@ -1,6 +1,5 @@
 """Parse X12 204 motor carrier load tenders into plain Python objects."""
 from dataclasses import dataclass, field
-from typing import Dict, List
 
 KG_TO_LB = 2.20462
 
@@ -25,9 +24,9 @@ class Tender:
     receiver: str
     group_control: str
     load_id: str = ""
-    references: Dict[str, str] = field(default_factory=dict)
+    references: dict[str, str] = field(default_factory=dict)
     weight_lb: float = 0.0
-    stops: List[Stop] = field(default_factory=list)
+    stops: list[Stop] = field(default_factory=list)
 
 
 def split_segments(text):
@@ -48,7 +47,7 @@ def _int(value):
     try:
         return int(value or 0)
     except ValueError:
-        raise EdiError("expected a number, got %r" % value) from None
+        raise EdiError(f"expected a number, got {value!r}") from None
 
 
 def parse(text):
@@ -94,7 +93,7 @@ def _check_isa(text):
     separator, terminator = text[3], text[105]
     for character in (separator, terminator):
         if character.isalnum() or character.isspace():
-            raise EdiError("ISA segment declares %r as a separator" % character)
+            raise EdiError(f"ISA segment declares {character!r} as a separator")
     if separator == terminator:
         raise EdiError("ISA segment uses one character as separator and terminator")
 
@@ -114,7 +113,7 @@ def parse(text):
     except EdiError:
         raise
     except (ValueError, IndexError) as error:
-        raise EdiError("malformed tender: %s" % error) from error
+        raise EdiError(f"malformed tender: {error}") from error
     # NaN is the only value that is not equal to itself
     if tender.weight_lb != tender.weight_lb or abs(tender.weight_lb) == float("inf"):
         raise EdiError("the AT8 weight is not a finite number")
